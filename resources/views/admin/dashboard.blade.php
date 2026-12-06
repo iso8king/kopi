@@ -7,13 +7,14 @@
 <h4>Pesanan Masuk</h4>
 <div class="table-responsive">
 <table class="table align-middle">
-    <tr><th>#</th><th>Pelanggan</th><th>Meja</th><th>Item</th><th>Total</th><th>Status</th></tr>
+    <tr><th>#</th><th>Pelanggan</th><th>Meja</th><th>Item</th><th>Catatan</th><th>Total</th><th>Status</th><th></th></tr>
     @foreach ($orders as $order)
         <tr>
             <td>{{ $order->id }}</td>
             <td>{{ $order->user->name }}</td>
             <td>{{ $order->table_number }}</td>
             <td>@foreach ($order->items as $item)<div>{{ $item->qty }}x {{ $item->menu_name }}</div>@endforeach</td>
+            <td>{{ $order->note ?: '-' }}</td>
             <td>Rp{{ number_format($order->total, 0, ',', '.') }}</td>
             <td>
                 <form method="post" action="{{ route('admin.orders.status', $order) }}">
@@ -25,6 +26,7 @@
                     </select>
                 </form>
             </td>
+            <td><a class="btn btn-sm btn-outline-light" target="_blank" href="{{ route('orders.receipt', $order) }}">Struk</a></td>
         </tr>
     @endforeach
 </table>

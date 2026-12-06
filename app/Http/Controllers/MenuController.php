@@ -15,6 +15,7 @@ class MenuController extends Controller
         $menus = Menu::with('category')
             ->where('is_available', true)
             ->when($request->kategori, fn ($q, $id) => $q->where('category_id', $id))
+            ->when($request->cari, fn ($q, $kata) => $q->where('name', 'like', '%'.$kata.'%'))
             ->orderBy('name')
             ->get();
 
@@ -22,9 +23,15 @@ class MenuController extends Controller
     }
 
     // CRUD admin
-    public function index()
+    public function index(Request $request)
     {
-        return view('menu.index', ['menus' => Menu::with('category')->latest()->paginate(10)]);
+        $menus = Menu::with('category')
+            ->when($request->cari, fn ($q, $kata) => $q->where('name', 'like', '%'.$kata.'%'))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('menu.index', compact('menus'));
     }
 
     public function create()
@@ -54,6 +61,13 @@ class MenuController extends Controller
         }
 
         return redirect()->route('admin.menu.index')->with('success', 'Menu diperbarui.');
+    }
+
+    public function toggle(Menu $menu)
+    {
+        $menu->update(['is_available' => ! $menu->is_available]);
+
+        return back()->with('success', $menu->name.($menu->is_available ? ' ditandai tersedia.' : ' ditandai habis.'));
     }
 
     public function destroy(Menu $menu)

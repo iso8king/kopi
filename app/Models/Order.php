@@ -8,7 +8,7 @@ class Order extends Model
 {
     public const STATUSES = ['menunggu', 'diproses', 'selesai', 'batal'];
 
-    protected $fillable = ['user_id', 'table_number', 'total', 'status'];
+    protected $fillable = ['user_id', 'table_number', 'note', 'total', 'status'];
 
     public function user()
     {

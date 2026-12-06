@@ -16,6 +16,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
 });
 
+Route::get('/pesanan/{order}/struk', [OrderController::class, 'receipt'])->middleware('auth')->name('orders.receipt');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 // Halaman pelanggan
@@ -26,6 +27,7 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::delete('/keranjang/{menu}', [CartController::class, 'remove'])->name('cart.remove');
     Route::post('/checkout', [OrderController::class, 'checkout'])->name('checkout');
     Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
+    Route::patch('/pesanan/{order}/batal', [OrderController::class, 'cancel'])->name('orders.cancel');
 });
 
 // Halaman admin
@@ -35,5 +37,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/kategori', [AdminController::class, 'categories'])->name('categories');
     Route::post('/kategori', [AdminController::class, 'storeCategory'])->name('categories.store');
     Route::delete('/kategori/{category}', [AdminController::class, 'destroyCategory'])->name('categories.destroy');
+    Route::patch('/menu/{menu}/tersedia', [MenuController::class, 'toggle'])->name('menu.toggle');
     Route::resource('menu', MenuController::class)->except('show');
 });

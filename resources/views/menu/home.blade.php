@@ -1,10 +1,17 @@
 @extends('layout')
 @section('content')
+<form method="get" action="{{ route('home') }}" class="d-flex gap-2 mb-3" style="max-width:480px">
+    @if (request('kategori'))
+        <input type="hidden" name="kategori" value="{{ request('kategori') }}">
+    @endif
+    <input class="form-control" type="search" name="cari" value="{{ request('cari') }}" placeholder="Cari menu...">
+    <button class="btn btn-kopi">Cari</button>
+</form>
 <div class="d-flex flex-wrap gap-2 mb-3">
-    <a class="btn btn-sm {{ request('kategori') ? 'btn-outline-light' : 'btn-kopi' }}" href="{{ route('home') }}">Semua</a>
+    <a class="btn btn-sm {{ request('kategori') ? 'btn-outline-light' : 'btn-kopi' }}" href="{{ route('home', array_filter(['cari' => request('cari')])) }}">Semua</a>
     @foreach ($categories as $category)
         <a class="btn btn-sm {{ request('kategori') == $category->id ? 'btn-kopi' : 'btn-outline-light' }}"
-           href="{{ route('home', ['kategori' => $category->id]) }}">{{ $category->name }}</a>
+           href="{{ route('home', array_filter(['kategori' => $category->id, 'cari' => request('cari')])) }}">{{ $category->name }}</a>
     @endforeach
 </div>
 <div class="row g-3">
@@ -36,7 +43,7 @@
             </div>
         </div>
     @empty
-        <p>Belum ada menu.</p>
+        <p>Menu tidak ditemukan.</p>
     @endforelse
 </div>
 @endsection

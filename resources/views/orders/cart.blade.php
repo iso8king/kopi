@@ -29,9 +29,10 @@
     </table>
     </div>
     <h5>Total: Rp{{ number_format($total, 0, ',', '.') }}</h5>
-    <form method="post" action="{{ route('checkout') }}" class="d-flex gap-2 mt-3" style="max-width:420px">
+    <form method="post" action="{{ route('checkout') }}" class="mt-3" style="max-width:420px">
         @csrf
-        <input class="form-control" name="table_number" placeholder="Nomor meja / bawa pulang" maxlength="20" required>
+        <input class="form-control mb-2" name="table_number" value="{{ old('table_number') }}" placeholder="Nomor meja / bawa pulang" maxlength="20" required>
+        <textarea class="form-control mb-2" name="note" rows="2" maxlength="255" placeholder="Catatan (contoh: less sugar, tanpa es)">{{ old('note') }}</textarea>
         <button class="btn btn-kopi">Pesan</button>
     </form>
 @endif
