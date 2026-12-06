@@ -9,6 +9,9 @@ touch database/database.sqlite
 # Jalankan migrasi otomatis
 php artisan migrate --force --graceful
 
+# Seed data awal (aman dijalankan ulang, pakai firstOrCreate)
+php artisan db:seed --force || true
+
 # Link storage
 php artisan storage:link || true
 
