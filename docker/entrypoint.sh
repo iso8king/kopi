@@ -6,7 +6,10 @@ cd /var/www/html
 # Buat file sqlite jika belum ada
 touch database/database.sqlite
 
-# Jalankan migrasi otomatis
+# Import struktur + data awal (skip jika DB sudah terisi)
+php docker/import-sqlite.php || true
+
+# Jalankan migrasi otomatis (hanya migration yang belum jalan)
 php artisan migrate --force --graceful
 
 # Seed data awal (aman dijalankan ulang, pakai firstOrCreate)
